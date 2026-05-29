@@ -1,0 +1,365 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 2px solid rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
+
+.titleWrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.pokeballLogo {
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle at 30% 30%, #ffd700, #b8860b 60%, #000 90%);
+  border-radius: 50%;
+  border: 3px solid #333;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3), inset 0 -4px 10px rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pokeballLogo::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: white;
+  border-radius: 50%;
+  border: 2px solid #333;
+  z-index: 2;
+}
+
+.pokeballLogo::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: #333;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #b89759;
+  text-shadow: 1px 1px 0px #fff, 2px 2px 2px rgba(0,0,0,0.1);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.title span {
+  color: #8a7344;
+  font-weight: 300;
+}
+
+.searchButtonTop {
+  background: linear-gradient(to bottom, #7a7a7a, #4a4a4a);
+  color: white;
+  border: 2px solid #333;
+  border-radius: 20px;
+  padding: 8px 24px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2), inset 0 2px 4px rgba(255,255,255,0.3);
+}
+
+.searchContainer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 100;
+}
+
+.searchWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  border-radius: 30px;
+  padding: 3px;
+  background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+}
+
+.searchInput {
+  width: 100%;
+  border: none;
+  border-radius: 27px;
+  padding: 15px 50px 15px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  outline: none;
+  background: white;
+  color: #333;
+  text-transform: uppercase;
+  font-family: inherit;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+}
+
+.searchIcon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  font-size: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 15px 15px 0 15px;
+  position: relative;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+  border: 4px solid #ddd;
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.levelBadge {
+  color: white;
+  background: #2a2a2a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 42px;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  line-height: 1;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.2);
+}
+
+.levelBadge span:first-child {
+  font-size: 8px;
+  color: #aaa;
+  margin-bottom: 2px;
+}
+
+.levelBadge strong {
+  font-size: 12px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 100%;
+  padding: 0 4px;
+}
+
+.typeIcon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  color: white;
+  font-size: 14px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.cardImageWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 160px;
+  margin-bottom: 15px;
+}
+
+.cardImage {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 8px rgba(0,0,0,0.25));
+}
+
+.cardFooter {
+  background: #fff;
+  margin: 0 -15px 0 -15px;
+  padding: 12px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 14px;
+  border-top: 2px solid rgba(0,0,0,0.1);
+  text-transform: uppercase;
+  color: #333;
+  letter-spacing: 0.5px;
+}
+
+.cardFooter span {
+  font-weight: 400;
+  color: #666;
+}
+
+/* Tipos y Colores */
+.cardBorder_electric { border-color: #ffd700; background: linear-gradient(135deg, #fffcf0, #fff); }
+.cardBorder_fire { border-color: #ff4500; background: linear-gradient(135deg, #fff0eb, #fff); }
+.cardBorder_water { border-color: #1e90ff; background: linear-gradient(135deg, #f0f8ff, #fff); }
+.cardBorder_grass { border-color: #32cd32; background: linear-gradient(135deg, #f0fff0, #fff); }
+.cardBorder_bug { border-color: #9acd32; background: linear-gradient(135deg, #f8fff0, #fff); }
+.cardBorder_fighting { border-color: #a52a2a; background: linear-gradient(135deg, #fff0f0, #fff); }
+.cardBorder_psychic { border-color: #ff69b4; background: linear-gradient(135deg, #fff0f8, #fff); }
+.cardBorder_rock { border-color: #deb887; background: linear-gradient(135deg, #fffaf0, #fff); }
+.cardBorder_ground { border-color: #d2b48c; background: linear-gradient(135deg, #fff8f0, #fff); }
+.cardBorder_poison { border-color: #8a2be2; background: linear-gradient(135deg, #f8f0ff, #fff); }
+.cardBorder_ghost { border-color: #4b0082; background: linear-gradient(135deg, #f4f0ff, #fff); }
+.cardBorder_dark { border-color: #2f4f4f; background: linear-gradient(135deg, #f0f4f4, #fff); }
+.cardBorder_steel { border-color: #708090; background: linear-gradient(135deg, #f0f4f8, #fff); }
+.cardBorder_ice { border-color: #00ffff; background: linear-gradient(135deg, #f0ffff, #fff); }
+.cardBorder_dragon { border-color: #4169e1; background: linear-gradient(135deg, #f0f4ff, #fff); }
+.cardBorder_fairy { border-color: #ffb6c1; background: linear-gradient(135deg, #fff0f4, #fff); }
+.cardBorder_normal { border-color: #a9a9a9; background: linear-gradient(135deg, #f8f8f8, #fff); }
+
+.typeBadge_electric { background: #ffd700; }
+.typeBadge_fire { background: #ff4500; }
+.typeBadge_water { background: #1e90ff; }
+.typeBadge_grass { background: #32cd32; }
+.typeBadge_bug { background: #9acd32; }
+.typeBadge_fighting { background: #a52a2a; }
+.typeBadge_psychic { background: #ff69b4; }
+.typeBadge_rock { background: #deb887; }
+.typeBadge_ground { background: #d2b48c; }
+.typeBadge_poison { background: #8a2be2; }
+.typeBadge_ghost { background: #4b0082; }
+.typeBadge_dark { background: #2f4f4f; }
+.typeBadge_steel { background: #708090; }
+.typeBadge_ice { background: #00ffff; }
+.typeBadge_dragon { background: #4169e1; }
+.typeBadge_fairy { background: #ffb6c1; }
+.typeBadge_normal { background: #a9a9a9; }
+
+.loadMoreContainer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 80px; /* give space above debug panel */
+  position: relative;
+  z-index: 1000;
+}
+
+.loadMoreBtn {
+  background: linear-gradient(180deg, #1e40af, #1e3a8a);
+  color: white;
+  padding: 15px 40px;
+  border-radius: 30px;
+  border: 2px solid #60a5fa;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(30, 58, 138, 0.4), inset 0 2px 10px rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  z-index: 10000;
+}
+
+.loadMoreBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(30, 58, 138, 0.5), inset 0 2px 10px rgba(255,255,255,0.5);
+}
+
+.footer {
+  background: #2a2a2a;
+  color: #aaa;
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .title {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .titleWrapper {
+    flex-direction: column;
+  }
+
+  .pokeballLogo {
+    width: 40px;
+    height: 40px;
+  }
+  .searchContainer {
+    padding: 0 15px;
+    margin-bottom: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Debug panel styling */
+.debugPanel {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0) + 8px);
+  left: 0;
+  right: 0;
+  max-height: 30vh;
+  overflow-y: auto;
+  background: rgba(0,0,0,0.85);
+  color: #0f0;
+  font-size: 10px;
+  padding: 6px 8px;
+  z-index: 9999;
+  pointer-events: none;
+}
